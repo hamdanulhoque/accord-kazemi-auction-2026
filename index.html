@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accord Kazemi Palace Intra Football Tournament 2026 — Player Auction Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Broadcast Sports Typography & Studio UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Anton', 'Oswald', 'sans-serif'],
+            condensed: ['Barlow Condensed', 'sans-serif'],
+          },
+          colors: {
+            petrol: {
+              950: '#04181E',
+              900: '#072831',
+              850: '#09323D',
+              800: '#0B3C49',
+              700: '#145363',
+              steel: '#5E95A3',
+              frost: '#82B6C4',
+              ice: '#D8F5FA',
+              cyan: '#A9E4EF'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar matching Annihilator FC petrol teal palette */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04181E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #145363;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5E95A3;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: #072831;
+      height: 6px;
+      border-radius: 999px;
+      border: 1px solid #145363;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #D8F5FA;
+      border: 2px solid #0B3C49;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(169, 228, 239, 0.65);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Stadium grid backdrop behind canvas */
+    .stage-grid {
+      background-color: #04181E;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(169, 228, 239, 0.12), transparent 62%),
+        linear-gradient(to right, rgba(130, 182, 196, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(130, 182, 196, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-petrol-950 text-slate-100 font-sans antialiased selection:bg-petrol-ice selection:text-petrol-950 min-h-screen flex flex-col lg:h-screen lg:overflow-hidden">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-petrol-900/95 backdrop-blur-md border-b border-petrol-700/70 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 z-30 shrink-0">
+    <div class="flex items-center gap-3">
+      <!-- Mini Live Crest Preview -->
+      <div id="headerLogoSlot" class="w-10 h-10 rounded-xl bg-petrol-950/90 border border-petrol-steel/40 flex items-center justify-center overflow-hidden p-1 shadow-lg shadow-black/40 shrink-0">
+        <i class="fa-solid fa-futbol text-petrol-ice text-lg"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="font-condensed font-extrabold text-lg sm:text-xl tracking-wide uppercase text-white leading-none">
+            Annihilator FC <span class="text-petrol-cyan">• Auction Studio</span>
+          </h1>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-petrol-ice/15 text-petrol-ice border border-petrol-cyan/30">
+            Official 2026 Portal
+          </span>
+        </div>
+        <p class="text-xs text-petrol-frost truncate max-w-[260px] sm:max-w-none">
+          Accord Kazemi Palace Intra Football Tournament 2026
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button type="button" onclick="resetPlayerDefaults()" class="px-3 py-2 rounded-xl bg-petrol-800 hover:bg-petrol-700 text-petrol-ice border border-petrol-steel/40 text-xs sm:text-sm font-semibold transition flex items-center gap-2" title="Reset Player Inputs">
+        <i class="fa-solid fa-rotate-left text-petrol-cyan"></i>
+        <span class="hidden sm:inline">Reset</span>
+      </button>
+
+      <button type="button" id="downloadBtn" onclick="downloadPoster()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-petrol-ice via-petrol-cyan to-petrol-frost hover:brightness-105 text-petrol-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-petrol-cyan/20 transition transform active:scale-95 flex items-center gap-2">
+        <i class="fa-solid fa-download"></i>
+        <span>Download Official Poster (PNG)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-petrol-900 border border-petrol-cyan/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-petrol-ice/15 text-petrol-ice flex items-center justify-center shrink-0">
+        <i id="toastIcon" class="fa-solid fa-check"></i>
+      </div>
+      <div>
+        <p id="toastTitle" class="text-sm font-bold text-white">Poster Ready</p>
+        <p id="toastDesc" class="text-xs text-petrol-frost">1080×1350 PNG saved to your device.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- LEFT PANEL: Locked Rules Summary + 4 Player Inputs -->
+    <aside class="w-full lg:w-[450px] xl:w-[490px] bg-petrol-900/90 border-b lg:border-b-0 lg:border-r border-petrol-700/70 lg:overflow-y-auto p-4 sm:p-5 space-y-4 shrink-0">
+
+      <!-- FIXED TOURNAMENT & AUCTION RULES CARD (Read-Only / Locked) -->
+      <section class="bg-petrol-950/80 border border-petrol-steel/35 rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-petrol-cyan flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-[10px]"></i> Official Tournament Rules (Fixed)
+          </span>
+          <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-petrol-800 text-petrol-ice border border-petrol-steel/30">
+            Accord Brothers
+          </span>
+        </div>
+
+        <div class="bg-petrol-900/90 border border-petrol-700/60 rounded-xl px-3 py-2">
+          <div class="text-[10px] uppercase tracking-wider text-petrol-frost font-semibold">Tournament</div>
+          <div class="text-xs sm:text-sm font-extrabold text-white leading-snug">
+            Accord Kazemi Palace Intra Football Tournament 2026
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-petrol-900/90 border border-petrol-700/60 rounded-xl px-3 py-2">
+            <div class="text-[10px] uppercase tracking-wider text-petrol-frost font-semibold">Fixed Base Price</div>
+            <div class="text-sm font-extrabold text-petrol-ice flex items-center gap-1.5">
+              <span>1 LAC</span>
+              <span class="text-[10px] font-semibold text-petrol-frost">(All Players)</span>
+            </div>
+          </div>
+          <div class="bg-petrol-900/90 border border-petrol-700/60 rounded-xl px-3 py-2">
+            <div class="text-[10px] uppercase tracking-wider text-petrol-frost font-semibold">Host Club</div>
+            <div class="text-sm font-extrabold text-white">Annihilator FC</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INPUT 1: PLAYER PHOTO UPLOAD & FRAMING -->
+      <section class="bg-petrol-950/70 border border-petrol-700/70 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-petrol-ice flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-petrol-ice text-petrol-950 text-[11px] font-black inline-flex items-center justify-center">1</span>
+            Player Photo & Framing
+          </h2>
+          <div class="flex items-center gap-2">
+            <button type="button" id="removeBgBtn" onclick="toggleRemovePhotoBg()" class="px-2.5 py-1 rounded-lg bg-petrol-800 hover:bg-petrol-700 text-petrol-ice border border-petrol-cyan/40 text-[11px] font-bold transition flex items-center gap-1.5" title="Automatically strip solid/studio background from player photo">
+              <i class="fa-solid fa-wand-magic-sparkles text-petrol-cyan text-[10px]"></i>
+              <span id="removeBgBtnText">Remove BG</span>
+            </button>
+            <button type="button" onclick="resetPhotoTransform()" class="text-[11px] font-semibold text-petrol-frost hover:text-petrol-ice transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Upload Box -->
+        <div id="dropZone" class="relative border-2 border-dashed border-petrol-steel/50 hover:border-petrol-ice bg-petrol-900/60 rounded-xl p-3.5 text-center cursor-pointer transition group">
+          <input type="file" id="photoInput" accept="image/*" class="hidden" />
+          <div class="flex items-center justify-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-petrol-800 group-hover:bg-petrol-ice/20 text-petrol-ice flex items-center justify-center transition shrink-0">
+              <i class="fa-solid fa-camera-retro text-lg"></i>
+            </div>
+            <div class="text-left">
+              <p class="text-xs font-bold text-white">
+                Drop player photo here, or <span class="text-petrol-cyan underline">browse</span>
+              </p>
+              <p class="text-[11px] text-petrol-frost">Framed automatically inside the Official Crest Ring</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zoom & Pan Controls -->
+        <div class="grid grid-cols-3 gap-2.5 pt-0.5">
+          <div>
+            <div class="flex justify-between text-[11px] text-petrol-frost mb-1">
+              <span>Zoom</span>
+              <span id="zoomVal" class="text-petrol-ice font-mono">100%</span>
+            </div>
+            <input type="range" id="photoZoom" min="50" max="220" value="100" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-petrol-frost mb-1">
+              <span>Pan X</span>
+              <span id="panXVal" class="text-petrol-ice font-mono">0</span>
+            </div>
+            <input type="range" id="photoPanX" min="-300" max="300" value="0" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-petrol-frost mb-1">
+              <span>Pan Y</span>
+              <span id="panYVal" class="text-petrol-ice font-mono">0</span>
+            </div>
+            <input type="range" id="photoPanY" min="-300" max="300" value="0" class="w-full" />
+          </div>
+        </div>
+      </section>
+
+      <!-- INPUT 2: PLAYER NAME & NUMBER -->
+      <section class="bg-petrol-950/70 border border-petrol-700/70 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-petrol-ice flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-petrol-ice text-petrol-950 text-[11px] font-black inline-flex items-center justify-center">2</span>
+            Player Name & Number
+          </h2>
+          <span class="text-[10px] font-semibold text-petrol-frost">Jersey / Auction #</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2.5">
+          <div class="col-span-8 sm:col-span-9">
+            <label for="playerName" class="block text-[10px] font-semibold uppercase tracking-wider text-petrol-frost mb-1">Full Name</label>
+            <input type="text" id="playerName" value="TANVIR AHMED" maxlength="26" placeholder="Enter Player Full Name"
+              class="w-full bg-petrol-900 border border-petrol-steel/50 focus:border-petrol-ice rounded-xl px-3.5 py-2.5 text-base font-extrabold tracking-wide text-white uppercase outline-none transition placeholder:text-petrol-steel/60 placeholder:font-normal placeholder:normal-case" />
+          </div>
+          <div class="col-span-4 sm:col-span-3">
+            <label for="playerNumber" class="block text-[10px] font-semibold uppercase tracking-wider text-petrol-frost mb-1">Number</label>
+            <input type="text" id="playerNumber" value="10" maxlength="3" placeholder="10"
+              class="w-full bg-petrol-900 border border-petrol-steel/50 focus:border-petrol-ice rounded-xl px-2.5 py-2.5 text-base font-extrabold tracking-wider text-petrol-ice text-center uppercase outline-none transition placeholder:text-petrol-steel/60" />
+          </div>
+        </div>
+      </section>
+
+      <!-- INPUT 3: PLAYER AGE & AUTOMATIC CATEGORY ASSIGNMENT -->
+      <section class="bg-petrol-950/70 border border-petrol-700/70 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-petrol-ice flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-petrol-ice text-petrol-950 text-[11px] font-black inline-flex items-center justify-center">3</span>
+            Player Age & Auto Category
+          </h2>
+          <span class="text-[10px] font-semibold text-petrol-frost">Auto-Assigned</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div class="sm:col-span-4">
+            <label for="playerAge" class="block text-[11px] font-semibold text-petrol-frost mb-1">Age (Years)</label>
+            <input type="number" id="playerAge" value="24" min="0" max="99" step="1"
+              class="w-full bg-petrol-900 border border-petrol-steel/50 focus:border-petrol-ice rounded-xl px-3 py-2.5 text-lg font-extrabold text-white text-center outline-none transition" />
+          </div>
+
+          <div class="sm:col-span-8">
+            <div class="text-[11px] font-semibold text-petrol-frost mb-1">Assigned Auction Category</div>
+            <div id="autoCategoryBox" class="bg-petrol-800/90 border border-petrol-cyan/50 rounded-xl px-3.5 py-2 flex items-center justify-between">
+              <div>
+                <div id="autoCategoryTitle" class="text-sm font-extrabold text-petrol-ice tracking-wide uppercase">
+                  PRIME PLAYERS
+                </div>
+                <div id="autoCategorySub" class="text-[11px] text-petrol-frost font-medium">
+                  Ages 19–30 Bracket
+                </div>
+              </div>
+              <span id="autoCategoryBadge" class="px-2 py-1 rounded-lg bg-petrol-ice text-petrol-950 text-[10px] font-black uppercase">
+                PRIME
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age Bracket Reference Legend -->
+        <div class="grid grid-cols-3 gap-1.5 pt-1 text-[10px] text-center font-semibold">
+          <div id="legendRising" class="py-1 px-1.5 rounded-lg bg-petrol-900/70 border border-petrol-700/50 text-petrol-frost transition">
+            0–18: Rising Stars
+          </div>
+          <div id="legendPrime" class="py-1 px-1.5 rounded-lg bg-petrol-800 border border-petrol-ice/60 text-petrol-ice transition">
+            19–30: Prime Players
+          </div>
+          <div id="legendVeteran" class="py-1 px-1.5 rounded-lg bg-petrol-900/70 border border-petrol-700/50 text-petrol-frost transition">
+            31+: Veterans
+          </div>
+        </div>
+      </section>
+
+      <!-- INPUT 4: PREFERRED POSITIONS (STRICTLY CHOOSE 2) -->
+      <section class="bg-petrol-950/70 border border-petrol-700/70 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-petrol-ice flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-petrol-ice text-petrol-950 text-[11px] font-black inline-flex items-center justify-center">4</span>
+            Preferred Positions
+          </h2>
+          <span id="positionCounter" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+            2 / 2 Selected
+          </span>
+        </div>
+
+        <p class="text-[11px] text-petrol-frost">
+          Select <strong class="text-white">2 positions</strong>. Clicking a 3rd position automatically replaces your oldest pick.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2.5" id="positionGrid">
+          <button type="button" data-pos="Goalkeeper" onclick="togglePosition('Goalkeeper')"
+            class="pos-btn p-3 rounded-xl border border-petrol-700 bg-petrol-900/80 hover:border-petrol-steel text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-petrol-800 text-petrol-frost flex items-center justify-center text-sm">
+                <i class="fa-solid fa-hands"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">Goalkeeper</div>
+                <div class="text-[10px] text-petrol-frost">GK</div>
+              </div>
+            </div>
+            <span class="pos-order hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-petrol-ice text-petrol-950">#1</span>
+          </button>
+
+          <button type="button" data-pos="Defense" onclick="togglePosition('Defense')"
+            class="pos-btn p-3 rounded-xl border border-petrol-700 bg-petrol-900/80 hover:border-petrol-steel text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-petrol-800 text-petrol-frost flex items-center justify-center text-sm">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">Defense</div>
+                <div class="text-[10px] text-petrol-frost">DEF</div>
+              </div>
+            </div>
+            <span class="pos-order hidden text-[10px] font-black px-1.5 py-0.5 rounded bg-petrol-ice text-petrol-950">#1</span>
+          </button>
+
+          <button type="button" data-pos="Midfielder" onclick="togglePosition('Midfielder')"
+            class="pos-btn p-3 rounded-xl border-2 border-petrol-ice bg-petrol-800 text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-petrol-ice text-petrol-950 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">Midfielder</div>
+                <div class="text-[10px] text-petrol-cyan">MID</div>
+              </div>
+            </div>
+            <span class="pos-order text-[10px] font-black px-1.5 py-0.5 rounded bg-petrol-ice text-petrol-950">1st</span>
+          </button>
+
+          <button type="button" data-pos="Striker" onclick="togglePosition('Striker')"
+            class="pos-btn p-3 rounded-xl border-2 border-petrol-ice bg-petrol-800 text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-petrol-ice text-petrol-950 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">Striker</div>
+                <div class="text-[10px] text-petrol-cyan">FWD</div>
+              </div>
+            </div>
+            <span class="pos-order text-[10px] font-black px-1.5 py-0.5 rounded bg-petrol-ice text-petrol-950">2nd</span>
+          </button>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Live 1080x1350 Broadcast Poster Stage -->
+    <section class="flex-1 stage-grid flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-y-auto">
+
+      <!-- Status Pill Bar -->
+      <div class="mb-3 flex flex-wrap items-center justify-center gap-2.5 text-xs text-petrol-frost">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-petrol-900/90 border border-petrol-700">
+          <span class="w-2 h-2 rounded-full bg-petrol-ice animate-pulse"></span>
+          Live Official Poster (1080 × 1350 HD)
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-petrol-900/90 border border-petrol-700">
+          <i class="fa-solid fa-hand-pointer text-petrol-cyan"></i> Drag directly on photo to position
+        </span>
+      </div>
+
+      <!-- Responsive Canvas Frame Wrapper -->
+      <div class="relative w-full max-w-[420px] xl:max-w-[465px] aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_28px_75px_-15px_rgba(0,0,0,0.9)] ring-1 ring-petrol-cyan/30 bg-petrol-950 select-none">
+        <canvas id="posterCanvas" width="1080" height="1350" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+      </div>
+
+      <!-- Mobile Sticky Download CTA -->
+      <div class="mt-4 flex sm:hidden w-full max-w-[420px]">
+        <button type="button" onclick="downloadPoster()" class="w-full py-3 rounded-xl bg-gradient-to-r from-petrol-ice via-petrol-cyan to-petrol-frost text-petrol-950 text-xs font-extrabold shadow-lg">
+          <i class="fa-solid fa-download mr-1.5"></i> Download Official Poster (PNG)
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Accord Kazemi Palace Intra Football Tournament 2026
+     * Annihilator FC — Accord Brothers Player Auction Poster Engine
+     */
+
+    const LOGO_FILENAME = 'GEM_PHOTO_51A76704-9488-4ABB-8A65-D9A12CC2C677_L0_001_0AEFCFC7-8767-4A92-8AD8-366BC1CD7403_att.YUS8eV9Da0twlQJQDFcNdEvodrdsnBgTm0Jvd5mCMmM.png';
+
+    // Exact Palette Extracted from the Annihilator FC / Accord Brothers Crest
+    const PALETTE = {
+      petrolDeep: '#04181E',
+      petrolDark: '#072831',
+      petrolMain: '#0B3C49',
+      petrolMid: '#145363',
+      steelTeal: '#5E95A3',
+      frostTeal: '#82B6C4',
+      cyanBright: '#A9E4EF',
+      iceWhite: '#D8F5FA',
+      pureWhite: '#FFFFFF'
+    };
+
+    const FIXED_CONFIG = {
+      tournamentLine1: 'ACCORD KAZEMI PALACE',
+      tournamentLine2: 'INTRA FOOTBALL TOURNAMENT 2026',
+      basePrice: '1 LAC',
+      clubTag: 'ANNIHILATOR FC • ACCORD BROTHERS • ESTD 2023'
+    };
+
+    const canvas = document.getElementById('posterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Application State (Only the permitted inputs are mutable)
+    const state = {
+      playerImage: null,
+      rawPlayerImage: null,  // Original uploaded image before BG removal
+      bgRemoved: false,      // Tracks whether Remove BG is active
+      crestLogo: null,       // Transparent-background processed Annihilator FC logo
+      zoom: 1.0,
+      panX: 0,
+      panY: 0,
+      playerName: 'TANVIR AHMED',
+      playerNumber: '10',
+      age: 24,
+      positions: ['Midfielder', 'Striker'] // Ordered array of up to 2 chosen positions
+    };
+
+    /**
+     * Smart Flood-Fill + Edge-Feather Background Remover for Player Portraits
+     * Samples outer border colors cleanly and avoids harsh striped/hollow cutouts.
+     */
+    function stripPhotoBackground(img) {
+      const maxDim = 1200;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > maxDim || h > maxDim) {
+        const scale = maxDim / Math.max(w, h);
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+      }
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, w, h);
+
+      const imageData = octx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+
+      // Sample corner & edge pixels to determine background color
+      const samples = [];
+      const sampleCoords = [
+        [2, 2], [w - 3, 2],
+        [Math.floor(w * 0.2), 2], [Math.floor(w * 0.8), 2],
+        [2, Math.floor(h * 0.25)], [w - 3, Math.floor(h * 0.25)]
+      ];
+      for (const [sx, sy] of sampleCoords) {
+        if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+          const i = (sy * w + sx) * 4;
+          if (data[i + 3] > 200) {
+            samples.push([data[i], data[i + 1], data[i + 2]]);
+          }
+        }
+      }
+
+      if (samples.length === 0) return off;
+
+      const colorDist = (r, g, b) => {
+        let minD = Infinity;
+        for (let s = 0; s < samples.length; s++) {
+          const dr = r - samples[s][0];
+          const dg = g - samples[s][1];
+          const db = b - samples[s][2];
+          const d = Math.sqrt(dr * dr + dg * dg + db * db);
+          if (d < minD) minD = d;
+        }
+        return minD;
+      };
+
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0;
+      let tail = 0;
+      const hardThresh = 34;
+
+      const trySeed = (x, y) => {
+        if (x < 0 || x >= w || y < 0 || y >= h) return;
+        const pos = y * w + x;
+        if (visited[pos]) return;
+        const idx = pos * 4;
+        if (data[idx + 3] < 20 || colorDist(data[idx], data[idx + 1], data[idx + 2]) <= hardThresh) {
+          visited[pos] = 1;
+          queue[tail++] = pos;
+        }
+      };
+
+      for (let x = 0; x < w; x++) {
+        trySeed(x, 0);
+        trySeed(x, h - 1);
+      }
+      for (let y = 0; y < h; y++) {
+        trySeed(0, y);
+        trySeed(w - 1, y);
+      }
+
+      while (head < tail) {
+        const pos = queue[head++];
+        const x = pos % w;
+        const y = (pos - x) / w;
+        data[pos * 4 + 3] = 0;
+
+        trySeed(x + 1, y);
+        trySeed(x - 1, y);
+        trySeed(x, y + 1);
+        trySeed(x, y - 1);
+      }
+
+      // Gentle 1px alpha smoothing on pixels touching removed background
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const pos = y * w + x;
+          if (visited[pos]) continue;
+          const idx = pos * 4;
+          if (data[idx + 3] === 0) continue;
+          if (visited[pos - 1] || visited[pos + 1] || visited[pos - w] || visited[pos + w]) {
+            data[idx + 3] = Math.round(data[idx + 3] * 0.72);
+          }
+        }
+      }
+
+      octx.putImageData(imageData, 0, 0);
+      return off;
+    }
+
+    function syncRemoveBgButtonUI() {
+      const btn = document.getElementById('removeBgBtn');
+      const label = document.getElementById('removeBgBtnText');
+      if (!btn || !label) return;
+      if (state.bgRemoved) {
+        btn.className = 'px-2.5 py-1 rounded-lg bg-petrol-ice text-petrol-950 border border-petrol-ice text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm';
+        label.textContent = 'BG Removed ✓';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-lg bg-petrol-800 hover:bg-petrol-700 text-petrol-ice border border-petrol-cyan/40 text-[11px] font-bold transition flex items-center gap-1.5';
+        label.textContent = 'Remove BG';
+      }
+    }
+
+    function toggleRemovePhotoBg() {
+      if (!state.rawPlayerImage) {
+        showToast('No Photo Loaded', 'Upload a player photo first to remove its background.', 'fa-circle-info');
+        return;
+      }
+
+      if (!state.bgRemoved) {
+        state.playerImage = stripPhotoBackground(state.rawPlayerImage);
+        state.bgRemoved = true;
+        syncRemoveBgButtonUI();
+        renderPoster();
+        showToast('Background Removed', 'Click "BG Removed ✓" anytime to restore original photo.', 'fa-wand-magic-sparkles');
+      } else {
+        state.playerImage = state.rawPlayerImage;
+        state.bgRemoved = false;
+        syncRemoveBgButtonUI();
+        renderPoster();
+        showToast('Original Photo Restored', 'Background removal turned off.', 'fa-image');
+      }
+    }
+
+    /**
+     * Flood-fill White Background Removal from the 4 Outer Corners
+     * Removes ONLY the exterior white studio background outside the circular badge and ribbon,
+     * preserving the interior white "ANNIHILATOR FC" lettering and ice-cyan shield!
+     */
+    function removeExteriorWhiteBackground(img) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0, w, h);
+
+      const imageData = octx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+      const visited = new Uint8Array(w * h);
+
+      // Check if pixel is pure/near-white background
+      const isWhiteBg = (idx) => {
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const a = data[idx + 3];
+        if (a < 15) return true;
+        return r >= 236 && g >= 236 && b >= 236;
+      };
+
+      // BFS flood-fill starting from all 4 image corners + border edges
+      const queue = new Int32Array(w * h);
+      let head = 0;
+      let tail = 0;
+
+      const pushIfBg = (x, y) => {
+        if (x < 0 || x >= w || y < 0 || y >= h) return;
+        const pos = y * w + x;
+        if (visited[pos]) return;
+        const idx = pos * 4;
+        if (isWhiteBg(idx)) {
+          visited[pos] = 1;
+          queue[tail++] = pos;
+        }
+      };
+
+      // Seed entire outer perimeter
+      for (let x = 0; x < w; x++) {
+        pushIfBg(x, 0);
+        pushIfBg(x, h - 1);
+      }
+      for (let y = 0; y < h; y++) {
+        pushIfBg(0, y);
+        pushIfBg(w - 1, y);
+      }
+
+      while (head < tail) {
+        const pos = queue[head++];
+        const x = pos % w;
+        const y = (pos - x) / w;
+
+        // Make exterior background 100% transparent
+        data[pos * 4 + 3] = 0;
+
+        pushIfBg(x + 1, y);
+        pushIfBg(x - 1, y);
+        pushIfBg(x, y + 1);
+        pushIfBg(x, y - 1);
+      }
+
+      // Soft anti-alias pass on pixels immediately adjacent to removed background
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const pos = y * w + x;
+          if (visited[pos]) continue;
+          const touchesBg =
+            visited[pos - 1] || visited[pos + 1] ||
+            visited[pos - w] || visited[pos + w];
+          if (touchesBg) {
+            const idx = pos * 4;
+            const lum = (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+            if (lum > 215) {
+              // Feather white fringe smoothly
+              const alphaFactor = Math.max(0, Math.min(1, (255 - lum) / 45));
+              data[idx + 3] = Math.round(data[idx + 3] * alphaFactor);
+            }
+          }
+        }
+      }
+
+      octx.putImageData(imageData, 0, 0);
+      return off;
+    }
+
+    /**
+     * Crisp High-Detail Fallback Emblem matching the Annihilator FC / Accord Brothers Crest
+     * (Used only if external image cannot be read due to browser/network sandbox restrictions)
+     */
+    function createFallbackAnnihilatorCrest() {
+      const size = 520;
+      const off = document.createElement('canvas');
+      off.width = size;
+      off.height = size;
+      const c = off.getContext('2d');
+      const cx = size / 2;
+      const cy = 248;
+      const r = 205;
+
+      // Main Petrol Circle
+      c.beginPath();
+      c.arc(cx, cy, r, 0, Math.PI * 2);
+      c.fillStyle = '#0B3C49';
+      c.fill();
+      c.lineWidth = 8;
+      c.strokeStyle = '#82B6C4';
+      c.stroke();
+
+      // Inner Ring
+      c.beginPath();
+      c.arc(cx, cy, r - 12, 0, Math.PI * 2);
+      c.lineWidth = 3;
+      c.strokeStyle = '#D8F5FA';
+      c.stroke();
+
+      // Sunburst Rays
+      c.save();
+      c.beginPath();
+      c.arc(cx, cy, r - 14, 0, Math.PI * 2);
+      c.clip();
+      c.strokeStyle = 'rgba(130, 182, 196, 0.25)';
+      c.lineWidth = 4;
+      for (let a = -170; a <= -10; a += 14) {
+        const rad = (a * Math.PI) / 180;
+        c.beginPath();
+        c.moveTo(cx + Math.cos(rad) * 45, cy + Math.sin(rad) * 45);
+        c.lineTo(cx + Math.cos(rad) * 185, cy + Math.sin(rad) * 185);
+        c.stroke();
+      }
+
+      // ESTD 2023 & Trophy
+      c.fillStyle = '#D8F5FA';
+      c.font = '800 22px "Barlow Condensed", sans-serif';
+      c.textAlign = 'center';
+      c.fillText('ESTD', cx - 55, 110);
+      c.fillText('2023', cx + 55, 110);
+
+      // Trophy Cup icon
+      c.fillStyle = '#A9E4EF';
+      c.beginPath();
+      c.moveTo(cx - 16, 92);
+      c.lineTo(cx + 16, 92);
+      c.lineTo(cx + 10, 112);
+      c.lineTo(cx - 10, 112);
+      c.closePath();
+      c.fill();
+      c.fillRect(cx - 3, 112, 6, 10);
+      c.fillRect(cx - 12, 122, 24, 5);
+
+      // Architectural Palace / Tower Silhouette
+      c.fillStyle = '#5E95A3';
+      c.beginPath();
+      c.moveTo(cx - 56, 310);
+      c.lineTo(cx - 56, 145);
+      c.lineTo(cx + 12, 178);
+      c.lineTo(cx + 12, 310);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#A9E4EF';
+      c.beginPath();
+      c.moveTo(cx - 42, 310);
+      c.lineTo(cx - 42, 240);
+      c.lineTo(cx + 8, 212);
+      c.lineTo(cx + 58, 240);
+      c.lineTo(cx + 58, 310);
+      c.closePath();
+      c.fill();
+
+      // Football on right
+      c.beginPath();
+      c.arc(cx + 86, 276, 36, 0, Math.PI * 2);
+      c.fillStyle = '#A9E4EF';
+      c.fill();
+      c.lineWidth = 3;
+      c.strokeStyle = '#072831';
+      c.stroke();
+
+      // Bottom Ice Cyan Arch ("ACCORD BROTHERS")
+      c.beginPath();
+      c.arc(cx, cy, r - 13, 0.14 * Math.PI, 0.86 * Math.PI);
+      c.fillStyle = '#D8F5FA';
+      c.fill();
+
+      c.fillStyle = '#072831';
+      c.font = '800 28px "Barlow Condensed", sans-serif';
+      c.fillText('ACCORD', cx, 392);
+      c.fillText('BROTHERS', cx, 420);
+      c.restore();
+
+      // Curved Banner Ribbon ("ANNIHILATOR FC")
+      c.save();
+      c.beginPath();
+      c.moveTo(36, 326);
+      c.quadraticCurveTo(cx, 286, size - 36, 326);
+      c.lineTo(size - 48, 376);
+      c.quadraticCurveTo(cx, 336, 48, 376);
+      c.closePath();
+      c.fillStyle = '#072831';
+      c.fill();
+      c.lineWidth = 4;
+      c.strokeStyle = '#82B6C4';
+      c.stroke();
+
+      c.fillStyle = '#FFFFFF';
+      c.font = '800 34px "Barlow Condensed", sans-serif';
+      c.textAlign = 'center';
+      c.fillText('ANNIHILATOR FC', cx, 348);
+      c.restore();
+
+      return off;
+    }
+
+    /**
+     * Clean, High-Contrast Default Football Player Portrait in Annihilator FC Kit
+     */
+    function createSampleFootballPlayer() {
+      const off = document.createElement('canvas');
+      off.width = 900;
+      off.height = 1050;
+      const octx = off.getContext('2d');
+
+      // Clean studio-style petrol gradient backdrop
+      const bg = octx.createRadialGradient(450, 380, 50, 450, 520, 620);
+      bg.addColorStop(0, '#1B6B7F');
+      bg.addColorStop(0.6, '#0B3C49');
+      bg.addColorStop(1, '#04181E');
+      octx.fillStyle = bg;
+      octx.fillRect(0, 0, 900, 1050);
+
+      // Football Jersey & Shoulders
+      octx.save();
+      octx.beginPath();
+      octx.moveTo(155, 1050);
+      octx.lineTo(190, 680);
+      octx.quadraticCurveTo(215, 545, 350, 508);
+      octx.lineTo(550, 508);
+      octx.quadraticCurveTo(685, 545, 710, 680);
+      octx.lineTo(745, 1050);
+      octx.closePath();
+
+      const kitGrad = octx.createLinearGradient(190, 505, 710, 1020);
+      kitGrad.addColorStop(0, '#145363');
+      kitGrad.addColorStop(0.55, '#09323D');
+      kitGrad.addColorStop(1, '#04181E');
+      octx.fillStyle = kitGrad;
+      octx.fill();
+
+      octx.clip();
+
+      // Clean Ice-Cyan Jersey Stripe
+      octx.fillStyle = 'rgba(169, 228, 239, 0.22)';
+      octx.fillRect(405, 500, 90, 550);
+
+      // Collar
+      octx.fillStyle = '#04181E';
+      octx.beginPath();
+      octx.moveTo(378, 505);
+      octx.lineTo(450, 602);
+      octx.lineTo(522, 505);
+      octx.closePath();
+      octx.fill();
+      octx.lineWidth = 6;
+      octx.strokeStyle = '#D8F5FA';
+      octx.stroke();
+
+      // Chest Crest Emblem
+      octx.fillStyle = '#D8F5FA';
+      octx.beginPath();
+      octx.arc(542, 665, 28, 0, Math.PI * 2);
+      octx.fill();
+      octx.fillStyle = '#072831';
+      octx.font = 'bold 20px "Oswald", sans-serif';
+      octx.textAlign = 'center';
+      octx.fillText('AFC', 542, 672);
+      octx.restore();
+
+      // Neck
+      const neckGrad = octx.createLinearGradient(400, 385, 500, 535);
+      neckGrad.addColorStop(0, '#D69A72');
+      neckGrad.addColorStop(1, '#9E6340');
+      octx.fillStyle = neckGrad;
+      octx.beginPath();
+      octx.roundRect(402, 395, 96, 138, 30);
+      octx.fill();
+
+      // Head & Face
+      const faceGrad = octx.createRadialGradient(440, 295, 25, 450, 310, 150);
+      faceGrad.addColorStop(0, '#E4AD88');
+      faceGrad.addColorStop(0.75, '#C4845C');
+      faceGrad.addColorStop(1, '#965B39');
+      octx.fillStyle = faceGrad;
+      octx.beginPath();
+      octx.moveTo(360, 250);
+      octx.quadraticCurveTo(360, 168, 450, 168);
+      octx.quadraticCurveTo(540, 168, 540, 250);
+      octx.lineTo(534, 345);
+      octx.quadraticCurveTo(522, 422, 450, 440);
+      octx.quadraticCurveTo(378, 422, 366, 345);
+      octx.closePath();
+      octx.fill();
+
+      // Eyebrows
+      octx.fillStyle = '#1C2428';
+      octx.beginPath();
+      octx.roundRect(386, 272, 46, 10, 5);
+      octx.roundRect(468, 272, 46, 10, 5);
+      octx.fill();
+
+      // Eyes
+      octx.fillStyle = '#FFFFFF';
+      octx.beginPath();
+      octx.ellipse(409, 296, 17, 9, 0, 0, Math.PI * 2);
+      octx.ellipse(491, 296, 17, 9, 0, 0, Math.PI * 2);
+      octx.fill();
+
+      octx.fillStyle = '#121A1E';
+      octx.beginPath();
+      octx.arc(409, 296, 8, 0, Math.PI * 2);
+      octx.arc(491, 296, 8, 0, Math.PI * 2);
+      octx.fill();
+
+      octx.fillStyle = '#FFFFFF';
+      octx.beginPath();
+      octx.arc(412, 293, 2.8, 0, Math.PI * 2);
+      octx.arc(494, 293, 2.8, 0, Math.PI * 2);
+      octx.fill();
+
+      // Nose
+      octx.strokeStyle = 'rgba(110, 62, 36, 0.55)';
+      octx.lineWidth = 4;
+      octx.lineCap = 'round';
+      octx.beginPath();
+      octx.moveTo(450, 292);
+      octx.lineTo(444, 336);
+      octx.lineTo(460, 342);
+      octx.stroke();
+
+      // Confident Expression
+      octx.strokeStyle = '#7A4226';
+      octx.lineWidth = 4.5;
+      octx.beginPath();
+      octx.moveTo(424, 376);
+      octx.quadraticCurveTo(450, 390, 476, 376);
+      octx.stroke();
+
+      // Hair
+      octx.fillStyle = '#0B1216';
+      octx.beginPath();
+      octx.moveTo(356, 260);
+      octx.quadraticCurveTo(350, 158, 448, 144);
+      octx.quadraticCurveTo(545, 148, 544, 260);
+      octx.quadraticCurveTo(525, 206, 450, 202);
+      octx.quadraticCurveTo(375, 206, 356, 260);
+      octx.closePath();
+      octx.fill();
+
+      return off;
+    }
+
+    /**
+     * Loads and prepares the Annihilator FC / Accord Brothers team crest
+     * with exterior white background removed, updating both header & poster.
+     */
+    function applyCrestToUI(processedCrest) {
+      state.crestLogo = processedCrest;
+      const headerSlot = document.getElementById('headerLogoSlot');
+      if (headerSlot) {
+        const previewImg = document.createElement('img');
+        previewImg.src = processedCrest.toDataURL('image/png');
+        previewImg.alt = 'Annihilator FC Crest';
+        previewImg.className = 'w-full h-full object-contain';
+        headerSlot.innerHTML = '';
+        headerSlot.appendChild(previewImg);
+      }
+      renderPoster();
+    }
+
+    function initTeamCrest() {
+      const fallbackCrest = createFallbackAnnihilatorCrest();
+      applyCrestToUI(fallbackCrest);
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const cleaned = removeExteriorWhiteBackground(img);
+          applyCrestToUI(cleaned);
+        } catch (err) {
+          console.warn('Using fallback crest emblem:', err);
+        }
+      };
+      img.onerror = () => {
+        // Keep fallback crest cleanly rendered without console noise
+      };
+      img.src = LOGO_FILENAME;
+    }
+
+    // Initialize default player & team crest
+    state.rawPlayerImage = createSampleFootballPlayer();
+    state.playerImage = state.rawPlayerImage;
+    initTeamCrest();
+
+    /**
+     * Automatic Category Selection based on Player Age:
+     * Rising Stars  -> Ages 0–18
+     * Prime Players -> Ages 19–30
+     * Veterans      -> Ages 31 and above
+     */
+    function getCategoryFromAge(age) {
+      const n = Number.isFinite(age) && age >= 0 ? Math.floor(age) : 24;
+      if (n <= 18) {
+        return {
+          key: 'rising',
+          title: 'RISING STARS',
+          bracketText: 'Ages 0–18 Bracket',
+          accentStart: '#D8F5FA',
+          accentEnd: '#82B6C4',
+          textColor: '#04181E'
+        };
+      }
+      if (n <= 30) {
+        return {
+          key: 'prime',
+          title: 'PRIME PLAYERS',
+          bracketText: 'Ages 19–30 Bracket',
+          accentStart: '#FFFFFF',
+          accentEnd: '#A9E4EF',
+          textColor: '#04181E'
+        };
+      }
+      return {
+        key: 'veteran',
+        title: 'VETERANS',
+        bracketText: 'Ages 31+ Bracket',
+        accentStart: '#A9E4EF',
+        accentEnd: '#5E95A3',
+        textColor: '#04181E'
+      };
+    }
+
+    // Helper: Non-blocking Toast Message
+    let toastTimeout;
+    function showToast(title, desc, icon = 'fa-check') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastDesc').textContent = desc;
+      document.getElementById('toastIcon').className = `fa-solid ${icon}`;
+
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    // Canvas Geometry Helpers
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function parallelogramPath(ctx, x, y, w, h, skew = 22) {
+      ctx.beginPath();
+      ctx.moveTo(x + skew, y);
+      ctx.lineTo(x + w + skew, y);
+      ctx.lineTo(x + w - skew, y + h);
+      ctx.lineTo(x - skew, y + h);
+      ctx.closePath();
+    }
+
+    /**
+     * MAIN 1080 x 1350 POSTER RENDER ENGINE
+     */
+    function renderPoster() {
+      const W = 1080;
+      const H = 1350;
+      const cat = getCategoryFromAge(state.age);
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Deep Petrol-Teal Stadium Backdrop
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#0B3C49');
+      bgGrad.addColorStop(0.45, '#072831');
+      bgGrad.addColorStop(1, '#04181E');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Signature Sunburst Rays (Echoing the Annihilator FC Crest)
+      ctx.save();
+      const burstX = W / 2;
+      const burstY = 470;
+      for (let i = 0; i < 24; i++) {
+        const angle = (i * Math.PI) / 12;
+        const rayGrad = ctx.createRadialGradient(burstX, burstY, 40, burstX, burstY, 760);
+        rayGrad.addColorStop(0, 'rgba(216, 245, 250, 0.11)');
+        rayGrad.addColorStop(1, 'rgba(216, 245, 250, 0)');
+        ctx.fillStyle = rayGrad;
+        ctx.beginPath();
+        ctx.moveTo(burstX, burstY);
+        ctx.arc(burstX, burstY, 780, angle - 0.032, angle + 0.032);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 3. Subtle Broadcast Pitch & Geometric Grid Overlay
+      ctx.save();
+      ctx.strokeStyle = 'rgba(130, 182, 196, 0.06)';
+      ctx.lineWidth = 2;
+      const gridStep = 60;
+      for (let gx = 0; gx <= W; gx += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= H; gy += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(W, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 4. Giant Background Watermark (Center + Stylized Right-Side Low-Opacity #NUMBER Shade)
+      const cleanNum = (state.playerNumber || '').trim().replace(/^#+/, '').toUpperCase();
+      ctx.save();
+      ctx.fillStyle = 'rgba(216, 245, 250, 0.05)';
+      ctx.font = '800 410px "Anton", "Oswald", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cleanNum ? `#${cleanNum}` : '2026', W / 2, 495);
+
+      // Stylized Right-Side Low-Opacity #NUMBER Shade
+      if (cleanNum) {
+        ctx.save();
+        ctx.translate(W - 118, 535);
+        ctx.rotate(-Math.PI / 2);
+        const shadeGrad = ctx.createLinearGradient(-220, 0, 220, 0);
+        shadeGrad.addColorStop(0, 'rgba(216, 245, 250, 0.02)');
+        shadeGrad.addColorStop(0.5, 'rgba(169, 228, 239, 0.13)');
+        shadeGrad.addColorStop(1, 'rgba(216, 245, 250, 0.02)');
+        ctx.fillStyle = shadeGrad;
+        ctx.font = '400 215px "Anton", "Oswald", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`#${cleanNum}`, 0, 0);
+
+        // Subtle crisp outline echo for extra broadcast depth
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(216, 245, 250, 0.08)';
+        ctx.strokeText(`#${cleanNum}`, 0, 0);
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(82, 690);
+      ctx.rotate(-Math.PI / 2);
+      ctx.font = '800 72px "Barlow Condensed", sans-serif';
+      ctx.fillStyle = 'rgba(169, 228, 239, 0.07)';
+      ctx.fillText('ANNIHILATOR FC • ACCORD BROTHERS', 0, 0);
+      ctx.restore();
+      ctx.restore();
+
+      // 5. Center Radial Ice-Cyan Halo behind Player
+      const halo = ctx.createRadialGradient(W / 2, 515, 35, W / 2, 515, 430);
+      halo.addColorStop(0, 'rgba(169, 228, 239, 0.34)');
+      halo.addColorStop(0.55, 'rgba(94, 149, 163, 0.12)');
+      halo.addColorStop(1, 'rgba(4, 24, 30, 0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 130, W, 860);
+
+      // 6. Render Player Photo Exclusively in Crest Ring Frame + Jersey Number Crest
+      renderPlayerPortrait(W, H);
+
+      // 7. Bottom Dark Petrol Vignette for High-Contrast Typography
+      const bottomFade = ctx.createLinearGradient(0, 675, 0, 1085);
+      bottomFade.addColorStop(0, 'rgba(4, 24, 30, 0)');
+      bottomFade.addColorStop(0.55, 'rgba(4, 24, 30, 0.88)');
+      bottomFade.addColorStop(1, '#04181E');
+      ctx.fillStyle = bottomFade;
+      ctx.fillRect(0, 675, W, 430);
+
+      // 8. TOP HEADER: Left Tournament Banner + TOP-RIGHT Background-Removed Logo
+      renderHeaderAndTopRightLogo(W);
+
+      // 9. LOWER THIRD: Category + Age Pill, Massive Player Name, 2 Positions, Fixed 1 Lac Base Price
+      renderLowerThird(W, H, cat);
+
+      // 10. Outer Broadcast Frame Border & Metallic Ice-Cyan Corner Brackets
+      ctx.save();
+      ctx.strokeStyle = 'rgba(169, 228, 239, 0.22)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      ctx.strokeStyle = PALETTE.iceWhite;
+      ctx.lineWidth = 7;
+      const cLen = 48;
+      // Top-left
+      ctx.beginPath(); ctx.moveTo(24, 24 + cLen); ctx.lineTo(24, 24); ctx.lineTo(24 + cLen, 24); ctx.stroke();
+      // Top-right
+      ctx.beginPath(); ctx.moveTo(W - 24 - cLen, 24); ctx.lineTo(W - 24, 24); ctx.lineTo(W - 24, 24 + cLen); ctx.stroke();
+      // Bottom-left
+      ctx.beginPath(); ctx.moveTo(24, H - 24 - cLen); ctx.lineTo(24, H - 24); ctx.lineTo(24 + cLen, H - 24); ctx.stroke();
+      // Bottom-right
+      ctx.beginPath(); ctx.moveTo(W - 24 - cLen, H - 24); ctx.lineTo(W - 24, H - 24); ctx.lineTo(W - 24, H - 24 - cLen); ctx.stroke();
+      ctx.restore();
+    }
+
+    /**
+     * Renders Player Portrait Exclusively Inside the Official Crest Ring Frame + Jersey Number Crest
+     */
+    function renderPlayerPortrait(W, H) {
+      if (!state.playerImage) return;
+
+      const cx = W / 2;
+      const cy = 505;
+      const radius = 252;
+
+      ctx.save();
+
+      // 1. Outer Glowing Crest Ring Halo
+      const ringGlow = ctx.createRadialGradient(cx, cy, radius - 12, cx, cy, radius + 34);
+      ringGlow.addColorStop(0, 'rgba(216, 245, 250, 0.42)');
+      ringGlow.addColorStop(1, 'rgba(216, 245, 250, 0)');
+      ctx.fillStyle = ringGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Clipped Circular Crest Ring Portrait
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Deep Petrol Interior Backdrop
+      const innerBg = ctx.createRadialGradient(cx, cy - 35, 30, cx, cy, radius);
+      innerBg.addColorStop(0, '#145363');
+      innerBg.addColorStop(0.65, '#072831');
+      innerBg.addColorStop(1, '#04181E');
+      ctx.fillStyle = innerBg;
+      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+      // Internal Crest Sunburst Rays
+      ctx.strokeStyle = 'rgba(216, 245, 250, 0.14)';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 16; i++) {
+        const ang = (i * Math.PI) / 8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
+        ctx.stroke();
+      }
+
+      // Fit & Draw Player Photo with User Zoom & Pan
+      const img = state.playerImage;
+      const imgW = img.naturalWidth || img.width;
+      const imgH = img.naturalHeight || img.height;
+      const baseScale = Math.max((radius * 2) / imgW, (radius * 2) / imgH);
+      const drawW = imgW * baseScale * state.zoom;
+      const drawH = imgH * baseScale * state.zoom;
+      const drawX = cx - drawW / 2 + state.panX;
+      const drawY = cy - drawH / 2 + 24 + state.panY;
+
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+      // Subtle Inner Rim Shadow
+      const rimShadow = ctx.createRadialGradient(cx, cy, radius * 0.72, cx, cy, radius);
+      rimShadow.addColorStop(0, 'rgba(4, 24, 30, 0)');
+      rimShadow.addColorStop(1, 'rgba(4, 24, 30, 0.55)');
+      ctx.fillStyle = rimShadow;
+      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+      ctx.restore();
+
+      // 3. Double Metallic Ice-Cyan & Steel-Teal Crest Ring Border
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.lineWidth = 10;
+      const borderGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      borderGrad.addColorStop(0, PALETTE.iceWhite);
+      borderGrad.addColorStop(0.5, PALETTE.steelTeal);
+      borderGrad.addColorStop(1, PALETTE.cyanBright);
+      ctx.strokeStyle = borderGrad;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 13, 0, Math.PI * 2);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(216, 245, 250, 0.45)';
+      ctx.stroke();
+
+      // 4. Jersey / Auction Number Crest Badge on Lower-Right Rim
+      const cleanNum = (state.playerNumber || '').trim().replace(/^#+/, '').toUpperCase();
+      if (cleanNum) {
+        const badgeAngle = Math.PI * 0.22; // Lower-right of ring
+        const bx = cx + Math.cos(badgeAngle) * (radius - 6);
+        const by = cy + Math.sin(badgeAngle) * (radius - 6);
+        const br = 54;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(4, 24, 30, 0.85)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 5;
+
+        // Outer metallic ice-cyan disc
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        const numRingGrad = ctx.createLinearGradient(bx - br, by - br, bx + br, by + br);
+        numRingGrad.addColorStop(0, '#FFFFFF');
+        numRingGrad.addColorStop(1, PALETTE.cyanBright);
+        ctx.fillStyle = numRingGrad;
+        ctx.fill();
+
+        // Inner deep petrol-teal disc
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.beginPath();
+        ctx.arc(bx, by, br - 6, 0, Math.PI * 2);
+        ctx.fillStyle = PALETTE.petrolDark;
+        ctx.fill();
+
+        // Small "#" label + Bold Number
+        ctx.fillStyle = PALETTE.cyanBright;
+        ctx.font = '800 18px "Barlow Condensed", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('NO.', bx, by - 22);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `400 ${cleanNum.length >= 3 ? 36 : 44}px "Anton", sans-serif`;
+        ctx.fillText(cleanNum, bx, by + 10);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * Renders Top-Left Official Tournament Title Block + Top-Right Background-Removed Team Crest
+     */
+    function renderHeaderAndTopRightLogo(W) {
+      ctx.save();
+
+      // Top-Left Official Auction Tag Pill
+      parallelogramPath(ctx, 64, 56, 370, 42, 12);
+      const tagGrad = ctx.createLinearGradient(64, 56, 434, 56);
+      tagGrad.addColorStop(0, PALETTE.iceWhite);
+      tagGrad.addColorStop(1, PALETTE.cyanBright);
+      ctx.fillStyle = tagGrad;
+      ctx.fill();
+
+      ctx.fillStyle = PALETTE.petrolDeep;
+      ctx.font = '800 23px "Barlow Condensed", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('OFFICIAL PLAYER AUCTION • 2026', 84, 84);
+
+      // Tournament Main Heading (Left-aligned so it clears the top-right crest cleanly)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '400 54px "Anton", sans-serif';
+      ctx.shadowColor = 'rgba(4, 24, 30, 0.85)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 4;
+      ctx.fillText(FIXED_CONFIG.tournamentLine1, 64, 152);
+
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.fillStyle = PALETTE.cyanBright;
+      ctx.font = '800 32px "Barlow Condensed", sans-serif';
+      ctx.fillText(FIXED_CONFIG.tournamentLine2, 64, 192);
+
+      // Accent underline under tournament title
+      const titleBar = ctx.createLinearGradient(64, 0, 660, 0);
+      titleBar.addColorStop(0, PALETTE.iceWhite);
+      titleBar.addColorStop(1, 'rgba(216, 245, 250, 0)');
+      ctx.fillStyle = titleBar;
+      ctx.fillRect(64, 206, 590, 4);
+
+      // Top-Right Background-Removed Annihilator FC / Accord Brothers Crest
+      if (state.crestLogo) {
+        const logoSize = 215;
+        const logoX = W - logoSize - 52;
+        const logoY = 46;
+
+        // Subtle radial glow behind transparent logo
+        const crestGlow = ctx.createRadialGradient(
+          logoX + logoSize / 2,
+          logoY + logoSize / 2,
+          15,
+          logoX + logoSize / 2,
+          logoY + logoSize / 2,
+          logoSize * 0.65
+        );
+        crestGlow.addColorStop(0, 'rgba(216, 245, 250, 0.25)');
+        crestGlow.addColorStop(1, 'rgba(216, 245, 250, 0)');
+        ctx.fillStyle = crestGlow;
+        ctx.beginPath();
+        ctx.arc(logoX + logoSize / 2, logoY + logoSize / 2, logoSize * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowColor = 'rgba(4, 24, 30, 0.8)';
+        ctx.shadowBlur = 20;
+        ctx.shadowOffsetY = 6;
+        ctx.drawImage(state.crestLogo, logoX, logoY, logoSize, logoSize);
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * Renders Auto-Category + Age Pill, Massive Player Name, 2 Preferred Positions, and Fixed 1 Lac Price
+     */
+    function renderLowerThird(W, H, cat) {
+      ctx.save();
+
+      // 1. Auto-Assigned Category & Player Age Badge Row (Centered above Name)
+      const ageNum = Number.isFinite(state.age) && state.age >= 0 ? Math.floor(state.age) : 24;
+      const catLabel = `${cat.title}  •  AGE ${ageNum}`;
+      ctx.font = '800 29px "Barlow Condensed", sans-serif';
+      const pillW = Math.max(340, ctx.measureText(catLabel).width + 76);
+      const pillX = (W - pillW) / 2;
+      const pillY = 808;
+
+      parallelogramPath(ctx, pillX, pillY, pillW, 54, 15);
+      const catGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY + 54);
+      catGrad.addColorStop(0, cat.accentStart);
+      catGrad.addColorStop(1, cat.accentEnd);
+      ctx.fillStyle = catGrad;
+      ctx.fill();
+
+      ctx.fillStyle = cat.textColor;
+      ctx.textAlign = 'center';
+      ctx.fillText(catLabel, W / 2, pillY + 37);
+
+      // 2. Massive Player Nameplate with Auto-Scaling
+      const nameStr = (state.playerName || 'PLAYER NAME').trim().toUpperCase() || 'PLAYER NAME';
+      let fontSize = 128;
+      ctx.font = `400 ${fontSize}px "Anton", sans-serif`;
+      const maxNameWidth = W - 110;
+      while (ctx.measureText(nameStr).width > maxNameWidth && fontSize > 54) {
+        fontSize -= 4;
+        ctx.font = `400 ${fontSize}px "Anton", sans-serif`;
+      }
+
+      const nameY = 980;
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(4, 24, 30, 0.92)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+
+      const nameGrad = ctx.createLinearGradient(0, nameY - fontSize, 0, nameY + 12);
+      nameGrad.addColorStop(0, '#FFFFFF');
+      nameGrad.addColorStop(0.75, '#F0FAFC');
+      nameGrad.addColorStop(1, '#A9E4EF');
+      ctx.fillStyle = nameGrad;
+      ctx.fillText(nameStr, W / 2, nameY);
+
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Ice-Cyan Divider Line
+      const lineGrad = ctx.createLinearGradient(96, 0, W - 96, 0);
+      lineGrad.addColorStop(0, 'rgba(216,245,250,0)');
+      lineGrad.addColorStop(0.25, PALETTE.cyanBright);
+      lineGrad.addColorStop(0.75, PALETTE.cyanBright);
+      lineGrad.addColorStop(1, 'rgba(216,245,250,0)');
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(96, 1006, W - 192, 4);
+
+      // 3. Preferred Positions Dual-Slot Bar (Shows the 2 chosen positions)
+      const posY = 1030;
+      const posH = 104;
+      const posX = 64;
+      const posW = W - 128;
+
+      roundRectPath(ctx, posX, posY, posW, posH, 18);
+      ctx.fillStyle = 'rgba(7, 40, 49, 0.88)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(130, 182, 196, 0.45)';
+      ctx.stroke();
+
+      // Left Section Label: PREFERRED POSITIONS
+      ctx.textAlign = 'left';
+      ctx.fillStyle = PALETTE.frostTeal;
+      ctx.font = '700 21px "Barlow Condensed", sans-serif';
+      ctx.fillText('PREFERRED', posX + 32, posY + 44);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 32px "Barlow Condensed", sans-serif';
+      ctx.fillText('POSITIONS', posX + 32, posY + 80);
+
+      // Two Position Badges on the Right
+      const pos1 = (state.positions[0] || 'SELECT POS 1').toUpperCase();
+      const pos2 = (state.positions[1] || 'SELECT POS 2').toUpperCase();
+
+      const badgeW = 285;
+      const badgeH = 66;
+      const badgeY = posY + 19;
+      const badge2X = posX + posW - badgeW - 24;
+      const badge1X = badge2X - badgeW - 18;
+
+      // Badge 1
+      roundRectPath(ctx, badge1X, badgeY, badgeW, badgeH, 12);
+      ctx.fillStyle = state.positions[0] ? '#0B3C49' : 'rgba(11, 60, 73, 0.4)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = state.positions[0] ? PALETTE.iceWhite : 'rgba(130, 182, 196, 0.3)';
+      ctx.stroke();
+
+      ctx.fillStyle = state.positions[0] ? '#FFFFFF' : '#82B6C4';
+      ctx.font = '800 34px "Barlow Condensed", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(pos1, badge1X + badgeW / 2, badgeY + 45);
+
+      // Badge 2
+      roundRectPath(ctx, badge2X, badgeY, badgeW, badgeH, 12);
+      ctx.fillStyle = state.positions[1] ? '#0B3C49' : 'rgba(11, 60, 73, 0.4)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = state.positions[1] ? PALETTE.iceWhite : 'rgba(130, 182, 196, 0.3)';
+      ctx.stroke();
+
+      ctx.fillStyle = state.positions[1] ? '#FFFFFF' : '#82B6C4';
+      ctx.font = '800 34px "Barlow Condensed", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(pos2, badge2X + badgeW / 2, badgeY + 45);
+
+      // 4. Fixed Base Price & Club Footer Bar ("1 LAC")
+      const footY = 1154;
+      const footH = 118;
+      const footX = 64;
+      const footW = W - 128;
+
+      roundRectPath(ctx, footX, footY, footW, footH, 20);
+      ctx.fillStyle = 'rgba(4, 24, 30, 0.92)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = PALETTE.cyanBright;
+      ctx.stroke();
+
+      // Left Club & Auction Tag
+      ctx.textAlign = 'left';
+      ctx.fillStyle = PALETTE.cyanBright;
+      ctx.font = '700 22px "Barlow Condensed", sans-serif';
+      ctx.fillText(FIXED_CONFIG.clubTag, footX + 34, footY + 46);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 42px "Barlow Condensed", sans-serif';
+      ctx.fillText('FIXED BASE PRICE', footX + 34, footY + 92);
+
+      // Right High-Contrast Ice-Cyan Price Pill ("1 LAC")
+      const pricePillW = 315;
+      const pricePillH = 88;
+      const pricePillX = footX + footW - pricePillW - 20;
+      const pricePillY = footY + 15;
+
+      parallelogramPath(ctx, pricePillX, pricePillY, pricePillW, pricePillH, 16);
+      const priceGrad = ctx.createLinearGradient(pricePillX, pricePillY, pricePillX + pricePillW, pricePillY + pricePillH);
+      priceGrad.addColorStop(0, '#FFFFFF');
+      priceGrad.addColorStop(0.5, '#D8F5FA');
+      priceGrad.addColorStop(1, '#82B6C4');
+      ctx.fillStyle = priceGrad;
+      ctx.fill();
+
+      ctx.fillStyle = '#04181E';
+      ctx.font = '400 64px "Anton", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(FIXED_CONFIG.basePrice, pricePillX + pricePillW / 2, pricePillY + 67);
+
+      ctx.restore();
+    }
+
+    /**
+     * UI Controls & Interactive Handlers
+     */
+
+    function resetPhotoTransform() {
+      state.zoom = 1.0;
+      state.panX = 0;
+      state.panY = 0;
+      document.getElementById('photoZoom').value = 100;
+      document.getElementById('photoPanX').value = 0;
+      document.getElementById('photoPanY').value = 0;
+      document.getElementById('zoomVal').textContent = '100%';
+      document.getElementById('panXVal').textContent = '0';
+      document.getElementById('panYVal').textContent = '0';
+      renderPoster();
+    }
+
+    function loadPlayerFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Invalid File', 'Please select a PNG, JPG, or WEBP player photo.', 'fa-triangle-exclamation');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          state.rawPlayerImage = img;
+          state.bgRemoved = false;
+          state.playerImage = img;
+          syncRemoveBgButtonUI();
+          resetPhotoTransform();
+          showToast('Player Photo Updated', 'Use "Remove BG" if needed, or drag to frame.', 'fa-camera-retro');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Dropzone & File Input Events
+    const dropZone = document.getElementById('dropZone');
+    const photoInput = document.getElementById('photoInput');
+
+    dropZone.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', (e) => loadPlayerFile(e.target.files[0]));
+
+    ['dragenter', 'dragover'].forEach(evtName => {
+      dropZone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.add('border-petrol-ice', 'bg-petrol-ice/10');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evtName => {
+      dropZone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.remove('border-petrol-ice', 'bg-petrol-ice/10');
+      });
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadPlayerFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    // Direct Canvas Mouse & Touch Dragging
+    let isDraggingCanvas = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let initialPanX = 0;
+    let initialPanY = 0;
+
+    function startCanvasDrag(clientX, clientY) {
+      isDraggingCanvas = true;
+      dragStartX = clientX;
+      dragStartY = clientY;
+      initialPanX = state.panX;
+      initialPanY = state.panY;
+    }
+
+    function moveCanvasDrag(clientX, clientY) {
+      if (!isDraggingCanvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleFactor = 1080 / rect.width;
+      const dx = (clientX - dragStartX) * scaleFactor;
+      const dy = (clientY - dragStartY) * scaleFactor;
+
+      state.panX = Math.max(-300, Math.min(300, Math.round(initialPanX + dx)));
+      state.panY = Math.max(-300, Math.min(300, Math.round(initialPanY + dy)));
+
+      document.getElementById('photoPanX').value = state.panX;
+      document.getElementById('photoPanY').value = state.panY;
+      document.getElementById('panXVal').textContent = state.panX;
+      document.getElementById('panYVal').textContent = state.panY;
+      renderPoster();
+    }
+
+    canvas.addEventListener('mousedown', (e) => startCanvasDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => moveCanvasDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => { isDraggingCanvas = false; });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) startCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (isDraggingCanvas && e.touches.length === 1) {
+        e.preventDefault();
+        moveCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', () => { isDraggingCanvas = false; });
+
+    // Sliders
+    document.getElementById('photoZoom').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      state.zoom = val / 100;
+      document.getElementById('zoomVal').textContent = `${val}%`;
+      renderPoster();
+    });
+
+    document.getElementById('photoPanX').addEventListener('input', (e) => {
+      state.panX = parseInt(e.target.value, 10);
+      document.getElementById('panXVal').textContent = state.panX;
+      renderPoster();
+    });
+
+    document.getElementById('photoPanY').addEventListener('input', (e) => {
+      state.panY = parseInt(e.target.value, 10);
+      document.getElementById('panYVal').textContent = state.panY;
+      renderPoster();
+    });
+
+    // 2. Player Name & Number Inputs
+    document.getElementById('playerName').addEventListener('input', (e) => {
+      state.playerName = e.target.value;
+      renderPoster();
+    });
+
+    document.getElementById('playerNumber').addEventListener('input', (e) => {
+      state.playerNumber = e.target.value;
+      renderPoster();
+    });
+
+    // 3. Player Age & Live Auto Category Sync
+    function updateAgeAndCategoryUI(ageVal) {
+      state.age = ageVal;
+      const cat = getCategoryFromAge(ageVal);
+
+      document.getElementById('autoCategoryTitle').textContent = cat.title;
+      document.getElementById('autoCategorySub').textContent = cat.bracketText;
+      document.getElementById('autoCategoryBadge').textContent =
+        cat.key === 'rising' ? '0–18' : cat.key === 'prime' ? '19–30' : '31+';
+
+      const legends = {
+        rising: document.getElementById('legendRising'),
+        prime: document.getElementById('legendPrime'),
+        veteran: document.getElementById('legendVeteran')
+      };
+
+      Object.entries(legends).forEach(([key, el]) => {
+        if (key === cat.key) {
+          el.className = 'py-1 px-1.5 rounded-lg bg-petrol-800 border border-petrol-ice/70 text-petrol-ice font-bold transition';
+        } else {
+          el.className = 'py-1 px-1.5 rounded-lg bg-petrol-900/70 border border-petrol-700/50 text-petrol-frost transition';
+        }
+      });
+
+      renderPoster();
+    }
+
+    document.getElementById('playerAge').addEventListener('input', (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      updateAgeAndCategoryUI(Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(99, parsed)));
+    });
+
+    // 4. Preferred Positions Selector (Strictly Choose 2)
+    function togglePosition(posName) {
+      const idx = state.positions.indexOf(posName);
+      if (idx !== -1) {
+        // Deselect if already chosen
+        state.positions.splice(idx, 1);
+      } else {
+        // If 2 already chosen, smoothly drop the oldest selection and add the new one
+        if (state.positions.length >= 2) {
+          state.positions.shift();
+        }
+        state.positions.push(posName);
+      }
+      syncPositionUI();
+      renderPoster();
+    }
+
+    function syncPositionUI() {
+      const count = state.positions.length;
+      const counterEl = document.getElementById('positionCounter');
+      if (count === 2) {
+        counterEl.textContent = '2 / 2 Selected';
+        counterEl.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      } else {
+        counterEl.textContent = `Select 2 (${count} / 2)`;
+        counterEl.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40';
+      }
+
+      document.querySelectorAll('.pos-btn').forEach(btn => {
+        const pos = btn.dataset.pos;
+        const orderIdx = state.positions.indexOf(pos);
+        const iconBox = btn.querySelector('div > div:first-child');
+        const subText = btn.querySelector('div > div:last-child > div:last-child');
+        const orderBadge = btn.querySelector('.pos-order');
+
+        if (orderIdx !== -1) {
+          btn.className = 'pos-btn p-3 rounded-xl border-2 border-petrol-ice bg-petrol-800 text-left transition flex items-center justify-between';
+          iconBox.className = 'w-8 h-8 rounded-lg bg-petrol-ice text-petrol-950 flex items-center justify-center text-sm';
+          subText.className = 'text-[10px] text-petrol-cyan font-bold';
+          orderBadge.classList.remove('hidden');
+          orderBadge.textContent = orderIdx === 0 ? '1st' : '2nd';
+        } else {
+          btn.className = 'pos-btn p-3 rounded-xl border border-petrol-700 bg-petrol-900/80 hover:border-petrol-steel text-left transition flex items-center justify-between';
+          iconBox.className = 'w-8 h-8 rounded-lg bg-petrol-800 text-petrol-frost flex items-center justify-center text-sm';
+          subText.className = 'text-[10px] text-petrol-frost';
+          orderBadge.classList.add('hidden');
+        }
+      });
+    }
+
+    function resetPlayerDefaults() {
+      state.rawPlayerImage = createSampleFootballPlayer();
+      state.bgRemoved = false;
+      state.playerImage = state.rawPlayerImage;
+      syncRemoveBgButtonUI();
+      state.playerName = 'TANVIR AHMED';
+      state.playerNumber = '10';
+      state.age = 24;
+      state.positions = ['Midfielder', 'Striker'];
+      document.getElementById('playerName').value = state.playerName;
+      document.getElementById('playerNumber').value = state.playerNumber;
+      document.getElementById('playerAge').value = state.age;
+      resetPhotoTransform();
+      updateAgeAndCategoryUI(24);
+      syncPositionUI();
+      renderPoster();
+      showToast('Reset Complete', 'Sample player settings restored.', 'fa-rotate-left');
+    }
+
+    // Export 1080x1350 PNG Poster
+    function downloadPoster() {
+      if (state.positions.length < 2) {
+        showToast('Choose 2 Positions', 'Please select 2 preferred positions before downloading.', 'fa-circle-exclamation');
+        return;
+      }
+
+      try {
+        renderPoster();
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+        const link = document.createElement('a');
+        const safeName = (state.playerName || 'player')
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'player';
+        link.download = `${safeName}-auction-poster.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Official Poster Downloaded!', 'Saved high-resolution 1080×1350 PNG.', 'fa-circle-check');
+      } catch (err) {
+        console.error('Export error:', err);
+        showToast('Export Issue', 'Unable to export PNG. Please try reloading your photo.', 'fa-triangle-exclamation');
+      }
+    }
+
+    // Initial render once fonts load
+    window.addEventListener('load', () => {
+      updateAgeAndCategoryUI(state.age);
+      syncPositionUI();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderPoster());
+      } else {
+        renderPoster();
+      }
+    });
+  </script>
+</body>
+</html>
