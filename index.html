@@ -135,33 +135,6 @@
     </div>
   </header>
 
-  <!-- Post-Download WhatsApp Prompt Modal -->
-  <div id="wpPromptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-petrol-950/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-petrol-900 border border-petrol-cyan/50 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-start gap-3">
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xl shrink-0">
-          <i class="fa-brands fa-whatsapp"></i>
-        </div>
-        <div>
-          <h3 class="text-base font-extrabold text-white leading-snug">Poster Downloaded!</h3>
-          <p class="text-xs sm:text-sm text-petrol-frost mt-1">
-            Do you want to send it to <strong class="text-white">Asifur Rahman Hobaib</strong> (<span class="font-mono text-petrol-ice">+880 1886-643602</span>)?
-          </p>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2.5 pt-1">
-        <button type="button" onclick="closeWpPromptModal()" class="px-4 py-2 rounded-xl bg-petrol-800 hover:bg-petrol-700 text-petrol-frost border border-petrol-steel/30 text-xs sm:text-sm font-bold transition">
-          No
-        </button>
-        <button type="button" onclick="confirmSendToHobaib()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-petrol-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span>Yes</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Non-blocking Toast Banner -->
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
     <div class="bg-petrol-900 border border-petrol-cyan/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
@@ -443,8 +416,8 @@
       </div>
 
       <!-- Mobile Sticky Download CTA -->
-      <div class="mt-4 flex sm:hidden gap-2.5 w-full max-w-[420px]">
-        <button type="button" onclick="downloadPoster()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-petrol-ice via-petrol-cyan to-petrol-frost text-petrol-950 text-xs font-extrabold shadow-lg">
+      <div class="mt-4 flex sm:hidden w-full max-w-[420px]">
+        <button type="button" onclick="downloadPoster()" class="w-full py-3 rounded-xl bg-gradient-to-r from-petrol-ice via-petrol-cyan to-petrol-frost text-petrol-950 text-xs font-extrabold shadow-lg">
           <i class="fa-solid fa-download mr-1.5"></i> Download Official Poster (PNG)
         </button>
       </div>
@@ -477,10 +450,7 @@
       tournamentLine1: 'ACCORD KAZEMI PALACE',
       tournamentLine2: 'INTRA FOOTBALL TOURNAMENT 2026',
       basePrice: '1 LAC',
-      clubTag: 'ANNIHILATOR FC • ACCORD BROTHERS • ESTD 2023',
-      wpContactName: 'Asifur Rahman Hobaib',
-      wpPhone: '8801886643602',
-      wpPhoneDisplay: '+880 1886-643602'
+      clubTag: 'ANNIHILATOR FC • ACCORD BROTHERS • ESTD 2023'
     };
 
     const canvas = document.getElementById('posterCanvas');
@@ -1876,45 +1846,16 @@
       document.getElementById('playerAge').value = state.age;
       resetPhotoTransform();
       updateAgeAndCategoryUI(24);
+      syncPositionUI();
+      renderPoster();
+      showToast('Reset Complete', 'Sample player settings restored.', 'fa-rotate-left');
     }
 
-    // Export 1080x1350 PNG Poster & Prompt for WhatsApp
-    function openWpPromptModal() {
-      const modal = document.getElementById('wpPromptModal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeWpPromptModal() {
-      const modal = document.getElementById('wpPromptModal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmSendToHobaib() {
-      closeWpPromptModal();
-      const wpUrl = `https://wa.me/${FIXED_CONFIG.wpPhone}`;
-      try {
-        const opened = window.open(wpUrl, '_blank', 'noopener,noreferrer');
-        if (!opened) {
-          window.location.href = wpUrl;
-        }
-      } catch (err) {
-        window.location.href = wpUrl;
-      }
-      showToast(
-        `Opening WhatsApp (${FIXED_CONFIG.wpPhoneDisplay})`,
-        `Attach your downloaded poster in ${FIXED_CONFIG.wpContactName}'s chat.`,
-        'fa-brands fa-whatsapp'
-      );
-    }
-
+    // Export 1080x1350 PNG Poster
     function downloadPoster() {
       if (state.positions.length < 2) {
         showToast('Choose 2 Positions', 'Please select 2 preferred positions before downloading.', 'fa-circle-exclamation');
-        return false;
+        return;
       }
 
       try {
@@ -1931,14 +1872,10 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-
         showToast('Official Poster Downloaded!', 'Saved high-resolution 1080×1350 PNG.', 'fa-circle-check');
-        openWpPromptModal();
-        return true;
       } catch (err) {
         console.error('Export error:', err);
         showToast('Export Issue', 'Unable to export PNG. Please try reloading your photo.', 'fa-triangle-exclamation');
-        return false;
       }
     }
 
